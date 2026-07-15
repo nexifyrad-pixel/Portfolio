@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Mail, CheckCircle2 } from 'lucide-react'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', business: '', message: '' })
@@ -66,9 +67,8 @@ export default function Contact() {
       <div className="container">
         <div className="contact-grid">
 
-          {/* ── Info side ── */}
+          {/* -- Info side -- */}
           <div className="contact-info reveal">
-            <span className="section-tag">Let's Talk</span>
             <h2 className="section-title">
               Let's Grow Your Brand <span className="gradient-text">Together</span>
             </h2>
@@ -76,10 +76,9 @@ export default function Contact() {
               Reach out for a free consultation and a content plan built around your business goals.
             </p>
 
-            {/* Email */}
             <div className="contact-details">
               <a href="mailto:nexifyrad@gmail.com" className="contact-link" id="contact-email">
-                <div className="contact-icon">✉</div>
+                <Mail className="lucide-icon" size={20} strokeWidth={1.5} />
                 <span>nexifyrad@gmail.com</span>
               </a>
             </div>
@@ -145,7 +144,8 @@ export default function Contact() {
 
               {success && (
                 <div className="form-success" id="form-success">
-                  🎉 Thanks! We'll be in touch within 24 hours.
+                  <CheckCircle2 className="lucide-icon" size={20} strokeWidth={1.5} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} />
+                  Thanks! We'll be in touch within 24 hours.
                 </div>
               )}
             </form>

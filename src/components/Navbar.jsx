@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useTheme } from '../hooks/useTheme'
+import { Sun, MoonStar } from 'lucide-react'
 
 const NAV_ITEMS = [
   { label: 'About', href: '#about' },
@@ -68,14 +69,17 @@ export default function Navbar() {
             ))}
             <li>
               <button className="nav-link nav-cta" id="nav-cta-btn" onClick={() => scrollTo('#contact')}>
-                Let's Talk
+                Free Consultation
               </button>
             </li>
           </ul>
 
           {/* Theme Toggle */}
           <button className="theme-toggle" id="theme-toggle" onClick={toggle} aria-label="Toggle theme">
-            {theme === 'dark' ? '☀️' : '🌙'}
+            <div className="theme-icon-wrapper">
+              <Sun className={`lucide-icon icon-sun ${theme === 'dark' ? 'hidden' : 'visible'}`} size={18} strokeWidth={2} />
+              <MoonStar className={`lucide-icon icon-moon ${theme === 'dark' ? 'visible' : 'hidden'}`} size={18} strokeWidth={2} />
+            </div>
           </button>
 
           {/* Hamburger */}
@@ -102,7 +106,7 @@ export default function Navbar() {
           </button>
         ))}
         <button className="nav-link nav-cta" onClick={() => scrollTo('#contact')}>
-          Let's Talk
+          Free Consultation
         </button>
       </div>
     </>

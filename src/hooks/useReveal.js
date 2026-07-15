@@ -6,13 +6,13 @@ import { useEffect, useRef } from 'react'
  */
 export function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal')
+    const els = document.querySelectorAll('.reveal, .reveal-blur')
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const siblings = [...entry.target.parentElement.children].filter((el) =>
-              el.classList.contains('reveal')
+              el.classList.contains('reveal') || el.classList.contains('reveal-blur')
             )
             const idx = siblings.indexOf(entry.target)
             entry.target.style.transitionDelay = `${idx * 80}ms`

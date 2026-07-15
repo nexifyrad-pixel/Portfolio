@@ -38,25 +38,25 @@ export default function Hero() {
 
       {/* ── Content ── */}
       <div className="hero-content container">
-        <div className="hero-badge">
+        <div className="hero-badge reveal-blur">
           <span className="badge-dot" />
           Digital Marketing Agency
         </div>
 
-        <h1 className="hero-title">
+        <h1 className="hero-title reveal-blur">
           Content that<br />
           <span className="gradient-text">connects.</span><br />
           Strategy that<br />
           <span className="gradient-text">converts.</span>
         </h1>
 
-        <p className="hero-subtitle">
+        <p className="hero-subtitle reveal-blur">
           Nexifyr helps growing businesses build a consistent, professional presence on
-          social media — combining design, strategy, and paid growth under one accountable team.
+          social media by combining design, strategy, and paid growth under one accountable team.
           We handle the content and the campaigns; you focus on running the business.
         </p>
 
-        <div className="hero-actions">
+        <div className="hero-actions reveal-blur">
           <button
             className="btn btn-primary"
             id="hero-cta-primary"

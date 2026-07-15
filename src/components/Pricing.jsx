@@ -1,3 +1,5 @@
+import { Image, Clapperboard, Calendar, PenTool, BarChart2, Map, Smartphone, RefreshCw, Palette } from 'lucide-react'
+
 const PLANS = [
   {
     id: 'starter',
@@ -8,11 +10,11 @@ const PLANS = [
     platforms: ['Instagram'],
     analytics: 'On request',
     features: [
-      { text: '10 poster designs', icon: '🖼️' },
-      { text: '5 reels / month', icon: '🎬' },
-      { text: '15 total posts / month', icon: '📅' },
-      { text: 'Captions & hashtags', icon: '✍️' },
-      { text: '1 platform — Instagram', icon: '📱' },
+      { text: '10 poster designs', icon: <Image className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '5 reels / month', icon: <Clapperboard className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '15 total posts / month', icon: <Calendar className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: 'Captions & hashtags', icon: <PenTool className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '1 platform: Instagram', icon: <Smartphone className="lucide-icon" strokeWidth={1.5} size={18} /> },
     ],
     cta: 'Get Started',
   },
@@ -25,12 +27,12 @@ const PLANS = [
     platforms: ['Instagram', 'Facebook'],
     analytics: 'Monthly analytics report',
     features: [
-      { text: '10 poster designs', icon: '🖼️' },
-      { text: '8 reels / month', icon: '🎬' },
-      { text: '18 total posts / month', icon: '📅' },
-      { text: 'Captions & hashtags', icon: '✍️' },
-      { text: 'Monthly analytics report', icon: '📊' },
-      { text: '2 platforms — Instagram & Facebook', icon: '📱' },
+      { text: '10 poster designs', icon: <Image className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '8 reels / month', icon: <Clapperboard className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '18 total posts / month', icon: <Calendar className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: 'Captions & hashtags', icon: <PenTool className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: 'Monthly analytics report', icon: <BarChart2 className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '2 platforms: Instagram & Facebook', icon: <Smartphone className="lucide-icon" strokeWidth={1.5} size={18} /> },
     ],
     cta: 'Most Popular',
   },
@@ -43,15 +45,15 @@ const PLANS = [
     platforms: ['Instagram', 'Facebook'],
     analytics: 'Weekly analytics report',
     features: [
-      { text: '17 poster designs', icon: '🖼️' },
-      { text: '13 reels / month', icon: '🎬' },
-      { text: '30 total posts / month', icon: '📅' },
-      { text: 'Captions & hashtags', icon: '✍️' },
-      { text: 'Weekly analytics report', icon: '📊' },
-      { text: 'Content strategy included', icon: '🗺️' },
-      { text: '2 platforms — Instagram & Facebook', icon: '📱' },
-      { text: 'Additional platform (repurposing)', icon: '🔄' },
-      { text: 'Logo design included', icon: '🎨' },
+      { text: '17 poster designs', icon: <Image className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '13 reels / month', icon: <Clapperboard className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '30 total posts / month', icon: <Calendar className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: 'Captions & hashtags', icon: <PenTool className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: 'Weekly analytics report', icon: <BarChart2 className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: 'Content strategy included', icon: <Map className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: '2 platforms: Instagram & Facebook', icon: <Smartphone className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: 'Additional platform (repurposing)', icon: <RefreshCw className="lucide-icon" strokeWidth={1.5} size={18} /> },
+      { text: 'Logo design included', icon: <Palette className="lucide-icon" strokeWidth={1.5} size={18} /> },
     ],
     cta: 'Go Premium',
   },
@@ -60,7 +62,7 @@ const PLANS = [
 const ADDONS = [
   {
     id: 'extra-reel',
-    label: 'Extra Reel',
+    label: 'Reel',
     desc: 'Editing + caption included',
     price: 'Rs. 800',
     unit: '/ reel',
@@ -68,7 +70,7 @@ const ADDONS = [
   },
   {
     id: 'extra-poster',
-    label: 'Extra Poster',
+    label: 'Poster',
     desc: 'Static graphic design',
     price: 'Rs. 350',
     unit: '/ poster',
@@ -94,7 +96,7 @@ const ADDONS = [
 
 const TERMS = [
   'All packages include up to 2 revision rounds per design',
-  'Canva Pro / Adobe tools included — no extra charge to client',
+  'Canva Pro / Adobe tools included with no extra charge to client',
   'Ad budget is billed separately and managed transparently',
   '15% management fee applies on total monthly ad spend',
 ]
@@ -121,10 +123,9 @@ export default function Pricing() {
       <div className="container">
 
         {/* ── Header ── */}
-        <div className="section-header reveal">
-          <span className="section-tag">Service Catalog 2026</span>
+        <div className="section-header reveal-blur">
           <h2 className="section-title">
-            Social Media <span className="gradient-text">Management Plans</span>
+            Social Media Management Plans
           </h2>
           <p className="section-subtitle">
             Professional content creation &amp; page handling for your brand.
@@ -138,7 +139,7 @@ export default function Pricing() {
             <div
               key={plan.id}
               id={`plan-${plan.id}`}
-              className={`plan-card glass-card reveal${plan.featured ? ' plan-featured' : ''}`}
+              className={`plan-card reveal${plan.featured ? ' plan-featured' : ''}`}
             >
               {plan.featured && (
                 <div className="plan-popular-badge">
@@ -179,9 +180,7 @@ export default function Pricing() {
 
         {/* ── Add-on Services ── */}
         <div className="addons-section reveal">
-          <h3 className="addons-title">
-            <span className="gradient-text">Add-On</span> Services
-          </h3>
+          <h3 className="addons-title">Add-On Services</h3>
           <div className="addons-grid">
             {ADDONS.map((addon) => (
               <div key={addon.id} id={`addon-${addon.id}`} className="addon-card glass-card">

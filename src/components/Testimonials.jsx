@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { Star } from 'lucide-react'
 
 const TESTIMONIALS = [
   {
@@ -100,8 +101,7 @@ export default function Testimonials() {
   return (
     <section className="testimonials section" id="testimonials">
       <div className="container">
-        <div className="section-header reveal">
-          <span className="section-tag">Testimonials</span>
+        <div className="section-header reveal-blur">
           <h2 className="section-title">
             What Our <span className="gradient-text">Clients</span> Say
           </h2>
@@ -117,7 +117,11 @@ export default function Testimonials() {
           <div className="testimonials-track" ref={trackRef}>
             {TESTIMONIALS.map((t, i) => (
               <div key={i} className="testimonial-card glass-card">
-                <div className="stars">{'★'.repeat(t.stars)}</div>
+                <div className="stars">
+                  {Array.from({ length: t.stars }).map((_, idx) => (
+                    <Star key={idx} className="lucide-star" size={14} fill="currentColor" strokeWidth={0} />
+                  ))}
+                </div>
                 <p className="testimonial-text">{t.text}</p>
                 <div className="testimonial-author">
                   <div

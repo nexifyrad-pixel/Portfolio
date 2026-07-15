@@ -16,7 +16,7 @@ const RESULTS = [
   },
   {
     id: 'result-card-2',
-    label: 'Paid Ads — E-commerce Brand',
+    label: 'Paid Ads for E-commerce Brand',
     img: '/ad_results.jpg',
     imgAlt: 'Facebook and Instagram ads campaign results',
     metrics: [
@@ -75,8 +75,7 @@ export default function Results() {
   return (
     <section className="results section" id="results">
       <div className="container">
-        <div className="section-header reveal">
-          <span className="section-tag">Results</span>
+        <div className="section-header reveal-blur">
           <h2 className="section-title">
             Numbers That <span className="gradient-text">Speak</span> for Themselves
           </h2>

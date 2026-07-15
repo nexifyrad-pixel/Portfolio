@@ -1,5 +1,7 @@
+import { Rocket, TrendingUp, Lock, Lightbulb } from 'lucide-react'
+
 // FirstStory — replaces Testimonials section.
-// Honest, startup-appropriate section that invites the first clients.
+// This is the "why us as an agency" positioning, emphasizing the benefits of a fresh team.
 
 function scrollTo(href) {
   const target = document.querySelector(href)
@@ -9,10 +11,10 @@ function scrollTo(href) {
 }
 
 const PROMISES = [
-  { icon: '🎯', text: 'A dedicated team — not a one-person show juggling ten clients.' },
-  { icon: '🤝', text: 'Direct communication with the people doing the actual work.' },
-  { icon: '⚡', text: 'The focus and energy of a team that genuinely wants to prove itself.' },
-  { icon: '💡', text: 'Fresh ideas, not recycled playbooks from five years ago.' },
+  { icon: <Rocket className="lucide-icon" strokeWidth={1.5} size={20} />, text: 'A dedicated team, not a one-person show juggling ten clients.' },
+  { icon: <TrendingUp className="lucide-icon" strokeWidth={1.5} size={20} />, text: 'We actually run the campaigns we design, ensuring alignment.' },
+  { icon: <Lock className="lucide-icon" strokeWidth={1.5} size={20} />, text: 'Full ownership of strategy from the first draft to final report.' },
+  { icon: <Lightbulb className="lucide-icon" strokeWidth={1.5} size={20} />, text: 'Fresh ideas, not recycled playbooks from five years ago.' },
 ]
 
 export default function FirstStory() {
@@ -32,9 +34,9 @@ export default function FirstStory() {
           </h2>
 
           <p className="first-story-sub">
-            We're a new agency — and that's a feature, not a bug. Early clients get our undivided
-            attention, founder-level involvement, and pricing that reflects where we both are right now.
-            As you grow, we grow. That's the deal.
+            We're a new agency, and that's a feature, not a bug. Early clients get our undivided
+            attention, our best ideas, and our deepest commitment. You're not ticket #402 in a
+            helpdesk system; you are our priority. That's the deal.
           </p>
 
           <div className="first-story-promises">

@@ -9,9 +9,9 @@ import { useEffect } from 'react'
  * only on pointer devices do they switch to mouse-driven parallax.
  *
  * @param {React.RefObject} targetRef  element to attach listeners to
- * @param {number}          lerpFactor smoothing (0 = frozen, 1 = instant). Default 0.06
+ * @param {number}          lerpFactor smoothing (0 = frozen, 1 = instant). Default 0.14
  */
-export function useMouseParallax(targetRef, lerpFactor = 0.06) {
+export function useMouseParallax(targetRef, lerpFactor = 0.14) {
   useEffect(() => {
     const el = targetRef.current
     if (!el) return
@@ -44,6 +44,14 @@ export function useMouseParallax(targetRef, lerpFactor = 0.06) {
 
     // ── rAF loop (lerp) ───────────────────────────────────────────────────────
     const tick = () => {
+      // If inactive and we've reached 0, go to sleep to save CPU
+      if (!active && Math.abs(curX) < 0.001 && Math.abs(curY) < 0.001) {
+        curX = 0; curY = 0;
+        setVars(curX, curY)
+        raf = null
+        return
+      }
+      
       curX += (rawX - curX) * lerpFactor
       curY += (rawY - curY) * lerpFactor
       setVars(curX, curY)
@@ -56,6 +64,7 @@ export function useMouseParallax(targetRef, lerpFactor = 0.06) {
       const n = normalize(e.clientX, e.clientY)
       rawX = n.x
       rawY = n.y
+      if (!raf) raf = requestAnimationFrame(tick)
     }
 
     const onMouseLeave = () => {
@@ -71,14 +80,17 @@ export function useMouseParallax(targetRef, lerpFactor = 0.06) {
     const TOUCH_SCALE = 0.4
 
     const onTouchMove = (e) => {
+      active = true
       const touch = e.touches[0]
       if (!touch) return
       const n = normalize(touch.clientX, touch.clientY)
       rawX = n.x * TOUCH_SCALE
       rawY = n.y * TOUCH_SCALE
+      if (!raf) raf = requestAnimationFrame(tick)
     }
 
     const onTouchEnd = () => {
+      active = false
       rawX = 0
       rawY = 0
     }
